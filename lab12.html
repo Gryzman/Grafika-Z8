@@ -32,14 +32,11 @@
         vec3 normal = a_normal;
 
         if (u_isBlade) {
-            // Kostka ma współrzędne y od -1 (dół) do 1 (góra).
-            // Chcemy, aby dół (y = -1) był wąskim końcem (w środku piasty) -> taper = 0.1
-            // Chcemy, aby góra (y = 1) była szerokim końcem (zewnętrze) -> taper = 1.0
-            float interpolationFactor = (pos.y + 1.0) / 2.0; // Zamiana zakresu [-1, 1] na [0, 1]
+            float interpolationFactor = (pos.y + 1.0) / 2.0;
             float taper = mix(0.1, 1.0, interpolationFactor); 
             
             pos.x *= taper;
-            pos.z *= taper; // Skalujemy też grubość, żeby zachować proporcje
+            pos.z *= taper;
 
             normal.xz /= taper;
             normal = normalize(normal);
